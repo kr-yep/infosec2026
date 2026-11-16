@@ -2,7 +2,7 @@
 
 題目來源：[2026 Fall 資訊安全實務與應用](https://hackmd.io/@chiounan/infosec2026)的 HW1: Security News。
 
-進度：持續更新，目前 6 則；最近紀錄日期為 2026-11-09。
+進度：持續更新，目前 7 則；最近紀錄日期為 2026-11-16。
 
 ## 題目與要求
 
@@ -101,3 +101,18 @@ SonicWall 公布 SonicOS SSL-VPN 的驗證繞過漏洞 CVE-2026-19868。若 SSL-
 ### 學習觀察
 
 啟用 MFA 不代表每一條登入路徑都受到同等保護；若同一服務仍接受可繞過 SAML 的其他帳密，整體登入安全仍可能被較弱的路徑限制。檢查遠端存取時，除了確認 MFA 狀態，也應盤點是否存在其他驗證方式。這是根據廠商公告與政府資安單位公告整理的觀察。
+
+## 007 Microsoft 修補遭利用的 Outlook 欺騙漏洞
+
+- 新聞發布日期：2026-11-10
+- 紀錄日期：2026-11-16
+- 發布單位：Microsoft Security Response Center
+- 原始來源：[CVE-2026-124194：Microsoft Outlook Spoofing Vulnerability](https://msrc.microsoft.com/security-guidance/advisory/CVE-2026-124194)
+
+### 新聞摘要
+
+Microsoft 於 11 月 10 日發布 CVE-2026-124194 資安公告，將其列為 Outlook 欺騙漏洞，嚴重度為 Moderate（CVSS 6.5），並標示「Exploited: Yes」。依公告說明，攻擊者可寄送特製訊息檔，誘使用戶在受影響版本的 Outlook 開啟；程式可能在未顯示外部內容警告時連線至攻擊者控制的網路位置，導致驗證資訊外洩。攻擊需要使用者開啟檔案；預覽窗格不是攻擊途徑。Microsoft 表示已有官方修正可用。
+
+### 學習觀察
+
+漏洞嚴重度分數不是判斷修補優先順序的唯一依據。這個案例雖列為 Moderate，Microsoft 仍確認漏洞已遭利用；維運者應一併查看利用狀態、所需使用者操作及修補資訊。這是根據 Microsoft 公告整理的觀察。
