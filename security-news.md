@@ -2,7 +2,7 @@
 
 題目來源：[2026 Fall 資訊安全實務與應用](https://hackmd.io/@chiounan/infosec2026)的 HW1: Security News。
 
-進度：持續更新，目前 7 則；最近紀錄日期為 2026-11-16。
+進度：持續更新，目前 8 則；最近紀錄日期為 2026-11-23。
 
 ## 題目與要求
 
@@ -116,3 +116,18 @@ Microsoft 於 11 月 10 日發布 CVE-2026-124194 資安公告，將其列為 Ou
 ### 學習觀察
 
 漏洞嚴重度分數不是判斷修補優先順序的唯一依據。這個案例雖列為 Moderate，Microsoft 仍確認漏洞已遭利用；維運者應一併查看利用狀態、所需使用者操作及修補資訊。這是根據 Microsoft 公告整理的觀察。
+
+## 008 OpenJDK Base64 解碼器記憶體損毀漏洞
+
+- 新聞發布日期：2026-11-18（CERT-EU 公告；修補程式於 2026-11-17 發布）
+- 紀錄日期：2026-11-23
+- 發布單位：CERT-EU；修補資訊：Oracle、OpenJDK
+- 原始來源：[CERT-EU Security Advisory 2026-021](https://www.cert.europa.eu/publications/security-advisories/2026-021)；核對：[Oracle JDK 17.0.21.1 Release Notes](https://www.oracle.com/java/technologies/javase/17-0-21-1-relnotes.html)
+
+### 新聞摘要
+
+CERT-EU 於 11 月 18 日公告 CVE-2026-114938，CVSS 8.1。漏洞位於 OpenJDK HotSpot 的硬體加速 Base64 解碼器；在特定 x86-64 CPU 指令集支援、intrinsic 啟用，且攻擊者可控制的 Base64 資料送達解碼器等條件同時成立時，可能造成記憶體損毀、阻斷服務，部分情況可導致未經驗證的遠端程式碼執行。ARM64 不受影響。Oracle 與 OpenJDK 於 11 月 17 日發布修補程式；CERT-EU 建議更新受影響版本，優先處理對外服務。各 OpenJDK 發行版的修補時程可能不同。
+
+### 學習觀察
+
+判斷 Java 服務是否受影響，不能只看是否使用 Java；還要核對 CPU 指令集、JVM 設定，以及應用程式是否會把不可信資料交給 Base64 解碼器。更新時也要確認實際使用的發行版已提供修補版本。這是依據 CERT-EU 公告與 Oracle 發行說明整理的觀察。
