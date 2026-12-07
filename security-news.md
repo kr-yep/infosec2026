@@ -2,7 +2,7 @@
 
 題目來源：[2026 Fall 資訊安全實務與應用](https://hackmd.io/@chiounan/infosec2026)的 HW1: Security News。
 
-進度：持續更新，目前 9 則；最近紀錄日期為 2026-11-30。
+進度：持續更新，目前 10 則；最近紀錄日期為 2026-12-07。
 
 ## 題目與要求
 
@@ -146,3 +146,18 @@ Drupal Security Team 於 11 月 18 日發布 SA-CORE-2026-017（CVE-2026-132165�
 ### 學習觀察
 
 安裝程式在網站上線後若仍可被遠端存取，可能留下額外攻擊面；不過公告指出，限制伺服器寫入 `settings.php` 只會緩解部分攻擊途徑，不能取代修補與安裝器防護。這是根據 Drupal Security Team 公告整理的觀察。
+
+## 010 Linux 核心 IPv6 分片漏洞可能繞過防火牆
+
+- 新聞發布日期：2026-12-04（Red Hat 安全勘誤）
+- 紀錄日期：2026-12-07
+- 發布單位：Red Hat Product Security
+- 原始來源：[Red Hat CVE-2026-139281 資訊](https://access.redhat.com/security/cve/cve-2026-139281)；修補公告：[RHSA-2026:108700](https://access.redhat.com/errata/RHSA-2026:108700)
+
+### 新聞摘要
+
+Red Hat 說明 Linux 核心 Netfilter 連線追蹤（conntrack）中的漏洞 CVE-2026-139281：特製 IPv6 分片及延長標頭可能造成位移計算溢位與截斷，使封包重組後的資料遭破壞，令 conntrack 誤判流量並讓惡意封包繞過防火牆規則。Red Hat 將其產品的影響列為 Critical，CVSS 3.1 為 9.1。12 月 4 日發布的 RHSA-2026:108700 修補 RHEL 7 ELS，安裝後須重新啟動。Red Hat 提到的暫時緩解方式是停用 IPv6，但這會關閉系統的所有 IPv6 連線，只適用於不需要 IPv6 的系統。
+
+### 學習觀察
+
+防火牆規則依賴連線追蹤正確解析並重組封包；若追蹤機制誤判流量，存取規則仍可能被繞過。暫時停用 IPv6 也會影響服務連線能力，因此處置前應確認系統對 IPv6 的依賴，並套用適用於自身發行版的修補。這是根據 Red Hat 公告整理的觀察。
