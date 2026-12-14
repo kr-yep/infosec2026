@@ -2,7 +2,7 @@
 
 題目來源：[2026 Fall 資訊安全實務與應用](https://hackmd.io/@chiounan/infosec2026)的 HW1: Security News。
 
-進度：持續更新，目前 10 則；最近紀錄日期為 2026-12-07。
+進度：持續更新，目前 11 則；最近紀錄日期為 2026-12-14。
 
 ## 題目與要求
 
@@ -161,3 +161,18 @@ Red Hat 說明 Linux 核心 Netfilter 連線追蹤（conntrack）中的漏洞 CV
 ### 學習觀察
 
 防火牆規則依賴連線追蹤正確解析並重組封包；若追蹤機制誤判流量，存取規則仍可能被繞過。暫時停用 IPv6 也會影響服務連線能力，因此處置前應確認系統對 IPv6 的依賴，並套用適用於自身發行版的修補。這是根據 Red Hat 公告整理的觀察。
+
+## 011 Microsoft 緊急修補遭利用的 IIS 存取限制繞過漏洞
+
+- 新聞發布日期：2026-12-10
+- 紀錄日期：2026-12-14
+- 發布單位：Microsoft Security Response Center
+- 原始來源：[CVE-2026-105519 IIS 更新說明](https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519)；核對：[加拿大網路安全中心公告 AL26-031](https://www.cyber.gc.ca/en/alerts-advisories/al26-031-vulnerability-impacting-microsoft-internet-information-services-iis-cve-2026-105519)
+
+### 新聞摘要
+
+Microsoft 於 12 月 10 日發布 IIS 的帶外累積安全更新，修補 CVE-2026-105519，並表示已知此漏洞遭實際利用。未經驗證的攻擊者可能繞過使用 ASP.NET Forms 驗證或 URL 授權的應用程式存取限制；依應用程式設定，影響可能包括敏感資料暴露、取得受保護功能、阻斷服務或遠端程式碼執行。Microsoft 建議優先更新對外服務及承載敏感或關鍵業務的 IIS 伺服器，更新後重新啟動。這項 Windows 更新不包含 12 月 8 日修補另一項 .NET Framework 漏洞 CVE-2026-142748 的更新，適用時須分別安裝。
+
+### 學習觀察
+
+伺服器已安裝一項安全更新，不代表相關元件的其他漏洞也一併修補；應依漏洞編號確認更新涵蓋範圍，並核對伺服器是否完成重新啟動。應用程式的驗證與 URL 授權設定也會影響漏洞造成的後果，因此盤點對外 IIS 的版本、設定與更新狀態，有助於安排修補優先順序。這是根據 Microsoft 與加拿大網路安全中心公告整理的觀察。
